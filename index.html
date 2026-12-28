@@ -503,6 +503,14 @@ nav .logo { height: 48px; }
 .form-hint { margin: 14px 0 0; font-size: 13px; color: var(--text-light); text-align: center; }
 .form-hint a { color: inherit; }
 
+/* ===== FREIER PLATZ ===== */
+.platz-frei {
+  display: table; margin: 0 0 24px; padding: 10px 20px; border-radius: 24px;
+  background: var(--gold); color: var(--text); text-decoration: none;
+  font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 16px;
+}
+.platz-frei:hover { color: var(--text); text-decoration: underline; }
+
 /* ===== FOOTER ===== */
 footer { background: var(--text); padding: 60px 24px 40px; text-align: center; position: relative; overflow: hidden; }
 footer::before {
@@ -678,6 +686,8 @@ footer p { color: rgba(255,255,255,0.45); font-size: 13px; }
           <span class="de-inline">Ich spreche Deutsch und Russisch. Bei mir herrscht eine familiäre, herzliche Atmosphäre. Für Kinder von 1 bis 3 Jahren.</span>
           <span class="ru-inline">Говорю на немецком и русском. У меня домашняя, тёплая обстановка. Принимаю детей от 1 до 3 лет.</span>
         </p>
+        <!-- Hinweis auf freien Platz: entfernen, sobald er vergeben ist (auch unten bei "Betreuungsdetails") -->
+        <a href="#kontakt" class="platz-frei hero-animate-4"><span class="de-inline">Ab August 2027 wird 1 Platz frei</span><span class="ru-inline">С августа 2027 освобождается 1 место</span></a>
         <div class="hero-buttons hero-animate-5">
           <a href="#kontakt" class="btn-primary"><span class="de-inline">Jetzt anfragen</span><span class="ru-inline">Написать</span></a>
           <a href="#angebot" class="btn-secondary"><span class="de-inline">Mehr erfahren</span><span class="ru-inline">Подробнее</span></a>
@@ -705,7 +715,7 @@ footer p { color: rgba(255,255,255,0.45); font-size: 13px; }
     <div class="cards-grid">
       <div class="card reveal-scale">
         <div class="card-icon" style="background:#FEE2E2">&#128101;</div>
-        <h3><span class="de-inline">5 Plätze verfügbar</span><span class="ru-inline">5 мест</span></h3>
+        <h3><span class="de-inline">5 Plätze</span><span class="ru-inline">5 мест</span></h3>
         <p><span class="de-inline">Kleine Gruppe für intensive, individuelle Betreuung</span><span class="ru-inline">Небольшая группа — каждый ребёнок получает внимание</span></p>
       </div>
       <div class="card reveal-scale">
@@ -748,7 +758,7 @@ footer p { color: rgba(255,255,255,0.45); font-size: 13px; }
           <div class="info-icon" style="background:#FEE2E2">&#128118;</div>
           <div>
             <h4><span class="de-inline">5 Plätze</span><span class="ru-inline">5 мест</span></h4>
-            <p><span class="de-inline">verfügbar — Kleine Gruppe für individuelle Betreuung</span><span class="ru-inline">доступно — небольшая группа, индивидуальный подход</span></p>
+            <p><span class="de-inline">Kleine Gruppe für individuelle Betreuung. <strong>Ab August 2027 wird 1 Platz frei.</strong></span><span class="ru-inline">Небольшая группа, индивидуальный подход. <strong>С августа 2027 освобождается 1 место.</strong></span></p>
           </div>
         </div>
         <div class="info-card">

@@ -4,3 +4,10 @@ RewriteCond %{HTTPS} !=on
 RewriteCond %{HTTP_HOST} ^(www\.)?tagesmutter-bergheim\.eu$ [NC]
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+# HTML-Seiten bei jedem Aufruf auf Aktualität prüfen, damit nach Änderungen keine alte Version erscheint
+<IfModule mod_headers.c>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
