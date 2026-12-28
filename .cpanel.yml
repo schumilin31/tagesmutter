@@ -7,7 +7,9 @@ deployment:
     - /bin/cp -f fonts/fonts.css fonts/*.woff2 ${DEPLOYPATH}fonts/
     - /bin/cp -f senden.php rechtliches.css impressum.html datenschutz.html $DEPLOYPATH
     - /bin/cp -f favicon.svg hero.jpg logo.png $DEPLOYPATH
-    # Weiterleitung von http auf https
+    # Fuer Google: Sitemap und Bestaetigung der Search Console
+    - /bin/cp -f robots.txt sitemap.xml google67bd5b9ffb07aaa0.html $DEPLOYPATH
+    # Weiterleitung auf https und ohne www
     - /bin/cp -f .htaccess $DEPLOYPATH
     # Startseite zuletzt, damit alle benoetigten Dateien schon da sind
     - /bin/cp -f index.html $DEPLOYPATH

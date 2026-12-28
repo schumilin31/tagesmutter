@@ -3,7 +3,49 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Herzi Welt - Liebevolle Kinderbetreuung | Bergheim</title>
+<title>Tagesmutter in Bergheim (Erft) – Herzi Welt | Oxana Nagel</title>
+<!-- Beschreibung für Google und geteilte Links: beide Texte anpassen, sobald der freie Platz vergeben ist -->
+<meta name="description" content="Liebevolle Kindertagespflege für Kinder von 1 bis 3 Jahren in Bergheim. Kleine Gruppe, deutsch-russisch. Ab August 2027 wird 1 Platz frei.">
+<link rel="canonical" href="https://tagesmutter-bergheim.eu/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="Herzi Welt">
+<meta property="og:title" content="Tagesmutter in Bergheim (Erft) – Herzi Welt | Oxana Nagel">
+<meta property="og:description" content="Liebevolle Kindertagespflege für Kinder von 1 bis 3 Jahren in Bergheim. Kleine Gruppe, deutsch-russisch. Ab August 2027 wird 1 Platz frei.">
+<meta property="og:url" content="https://tagesmutter-bergheim.eu/">
+<meta property="og:image" content="https://tagesmutter-bergheim.eu/hero.jpg">
+<meta property="og:image:width" content="640">
+<meta property="og:image:height" content="640">
+<!-- Strukturierte Daten für Google: müssen mit den Angaben auf der Seite übereinstimmen -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ChildCare",
+  "@id": "https://tagesmutter-bergheim.eu/#herzi-welt",
+  "name": "Herzi Welt",
+  "description": "Kindertagespflege für Kinder von 1 bis 3 Jahren in Bergheim, deutsch und russisch",
+  "url": "https://tagesmutter-bergheim.eu/",
+  "image": "https://tagesmutter-bergheim.eu/hero.jpg",
+  "logo": "https://tagesmutter-bergheim.eu/logo.png",
+  "telephone": "+49 178 1404634",
+  "founder": { "@type": "Person", "name": "Oxana Nagel", "jobTitle": "Tagesmutter" },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Birkenweg 4",
+    "postalCode": "50126",
+    "addressLocality": "Bergheim",
+    "addressRegion": "Nordrhein-Westfalen",
+    "addressCountry": "DE"
+  },
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+    "opens": "08:00",
+    "closes": "15:00"
+  },
+  "sameAs": ["https://www.instagram.com/herziwelt/"]
+}
+</script>
 	<link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
@@ -183,18 +225,22 @@ nav .logo { height: 48px; }
 }
 
 .hero-eyebrow {
+  display: block;
   font-family: 'Fredoka', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
   color: var(--teal);
   font-size: 15px;
   text-transform: uppercase;
   letter-spacing: 3px;
   margin-bottom: 12px;
 }
-.hero h1 {
+.hero h1 { margin-bottom: 16px; }
+.hero-name {
+  display: block;
   font-size: clamp(48px, 6vw, 72px);
   color: var(--red);
   line-height: 1.1;
-  margin-bottom: 16px;
 }
 .hero-subtitle {
   font-size: 22px;
@@ -679,14 +725,16 @@ footer p { color: rgba(255,255,255,0.45); font-size: 13px; }
   <div class="container">
     <div class="hero-grid">
       <div>
-        <p class="hero-eyebrow hero-animate-1"><span class="de-inline">Tagesmutter in Bergheim</span><span class="ru-inline">Няня в Бергхайме</span></p>
-        <h1 class="hero-animate-2">Herzi Welt</h1>
-        <p class="hero-subtitle hero-animate-3"><span class="de-inline">Liebevolle Kinderbetreuung von Oxana Nagel</span><span class="ru-inline">Забота и любовь для ваших детей от Оксаны Нагель</span></p>
+        <h1>
+          <span class="hero-eyebrow hero-animate-1"><span class="de-inline">Tagesmutter in Bergheim</span><span class="ru-inline">Няня в Бергхайме</span></span>
+          <span class="hero-name hero-animate-2">Herzi Welt</span>
+        </h1>
+        <p class="hero-subtitle hero-animate-3"><span class="de-inline">Liebevolle Kindertagespflege von Oxana Nagel</span><span class="ru-inline">Забота и любовь для ваших детей от Оксаны Нагель</span></p>
         <p class="hero-desc hero-animate-4">
           <span class="de-inline">Ich spreche Deutsch und Russisch. Bei mir herrscht eine familiäre, herzliche Atmosphäre. Für Kinder von 1 bis 3 Jahren.</span>
           <span class="ru-inline">Говорю на немецком и русском. У меня домашняя, тёплая обстановка. Принимаю детей от 1 до 3 лет.</span>
         </p>
-        <!-- Hinweis auf freien Platz: entfernen, sobald er vergeben ist (auch unten bei "Betreuungsdetails") -->
+        <!-- Hinweis auf freien Platz: entfernen, sobald er vergeben ist (auch unten bei "Betreuungsdetails" und oben in den Beschreibungen im head) -->
         <a href="#kontakt" class="platz-frei hero-animate-4"><span class="de-inline">Ab August 2027 wird 1 Platz frei</span><span class="ru-inline">С августа 2027 освобождается 1 место</span></a>
         <div class="hero-buttons hero-animate-5">
           <a href="#kontakt" class="btn-primary"><span class="de-inline">Jetzt anfragen</span><span class="ru-inline">Написать</span></a>
@@ -694,7 +742,7 @@ footer p { color: rgba(255,255,255,0.45); font-size: 13px; }
         </div>
       </div>
       <div class="hero-image hero-animate-img">
-        <img src="hero.jpg" alt="Oxana Nagel mit Kindern">
+        <img src="hero.jpg" alt="Illustration: Tagesmutter Oxana Nagel mit Kindern auf dem Spielplatz">
       </div>
     </div>
   </div>

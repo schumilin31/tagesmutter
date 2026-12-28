@@ -1,9 +1,10 @@
-# Immer https verwenden (nur auf der echten Domain, nicht lokal in XAMPP)
+# Immer https und ohne www, damit Google nur eine Adresse kennt (nur auf der echten Domain, nicht lokal in XAMPP)
 RewriteEngine On
-RewriteCond %{HTTPS} !=on
-RewriteCond %{HTTP_HOST} ^(www\.)?tagesmutter-bergheim\.eu$ [NC]
 RewriteCond %{REQUEST_URI} !^/\.well-known/
-RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+RewriteCond %{HTTP_HOST} ^(www\.)?tagesmutter-bergheim\.eu$ [NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://tagesmutter-bergheim.eu%{REQUEST_URI} [R=301,L]
 
 # HTML-Seiten bei jedem Aufruf auf Aktualität prüfen, damit nach Änderungen keine alte Version erscheint
 <IfModule mod_headers.c>
