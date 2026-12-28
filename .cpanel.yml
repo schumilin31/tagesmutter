@@ -11,5 +11,9 @@ deployment:
     - /bin/cp -f robots.txt sitemap.xml google67bd5b9ffb07aaa0.html $DEPLOYPATH
     # Weiterleitung auf https und ohne www
     - /bin/cp -f .htaccess $DEPLOYPATH
+    # Gemeinsame Gestaltung und Skript, danach die russische Seite
+    - /bin/cp -f style.css script.js $DEPLOYPATH
+    - /bin/mkdir -p ${DEPLOYPATH}ru
+    - /bin/cp -f ru/index.html ${DEPLOYPATH}ru/
     # Startseite zuletzt, damit alle benoetigten Dateien schon da sind
     - /bin/cp -f index.html $DEPLOYPATH
