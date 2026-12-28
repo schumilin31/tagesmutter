@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herzi Welt - Liebevolle Kinderbetreuung | Bergheim</title>
+	<link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root {
+  --cream: #FFFBF5;
+  --peach: #FFF5EB;
+  --red: #E94E4E;
+  --teal: #4DB8C8;
+  --gold: #FFD166;
+  --text: #2D3436;
+  --text-light: #636E72;
+  --border: #F0E6D8;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 { font-family: 'Fredoka', sans-serif; font-weight: 600; }
+
+/* ===== LANGUAGE SYSTEM ===== */
+.ru-block, .ru-inline, .ru { display: none !important; }
+body.lang-ru .de-block { display: none !important; }
+body.lang-ru .de-inline { display: none !important; }
+body.lang-ru .de { display: none !important; }
+body.lang-ru .ru-block { display: block !important; }
+body.lang-ru .ru-inline { display: inline !important; }
+body.lang-ru .ru { display: inline !important; }
+
+/* ===== FLOATING STARS ===== */
+.star {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  fill: var(--gold);
+  opacity: 0.5;
+}
+.star-1 { top: 8%; left: 5%; width: 24px; animation: float 5s ease-in-out infinite; }
+.star-2 { top: 20%; right: 8%; width: 18px; animation: floatSlow 6s ease-in-out infinite 1s; }
+.star-3 { top: 45%; left: 3%; width: 14px; animation: float 4.5s ease-in-out infinite 2s; }
+.star-4 { top: 60%; right: 5%; width: 20px; animation: floatSlow 5.5s ease-in-out infinite 0.5s; }
+.star-5 { top: 78%; left: 8%; width: 16px; animation: float 4s ease-in-out infinite 1.5s; }
+.star-6 { top: 15%; left: 48%; width: 12px; animation: floatSlow 5s ease-in-out infinite 3s; }
+.star-7 { top: 88%; right: 15%; width: 22px; animation: float 6s ease-in-out infinite 2.5s; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(8deg); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(-6deg); }
+}
+
+/* ===== DECORATIVE CIRCLES ===== */
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+.deco-red { background: rgba(233,78,78,0.08); }
+.deco-teal { background: rgba(77,184,200,0.1); }
+.deco-gold { background: rgba(255,209,102,0.15); }
+
+/* ===== LANGUAGE SWITCHER ===== */
+.lang-switch {
+  display: flex;
+  gap: 2px;
+  background: rgba(0,0,0,0.06);
+  border-radius: 50px;
+  padding: 3px;
+  margin-right: 12px;
+}
+.lang-switch button {
+  font-family: 'Fredoka', sans-serif;
+  background: none;
+  border: none;
+  padding: 6px 16px;
+  border-radius: 50px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--text-light);
+  transition: all 0.3s;
+}
+.lang-switch button.active {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* ===== NAV ===== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  height: 72px;
+  background: rgba(255,251,245,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  left: 50%; transform: translateX(-50%);
+  width: 100%;
+  animation: fadeInDown 0.6s ease-out;
+}
+nav .logo { height: 48px; }
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.nav-links { display: flex; align-items: center; gap: 28px; }
+.nav-links a {
+  font-family: 'Fredoka', sans-serif;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 15px;
+  transition: color 0.2s;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--red); }
+.nav-links .btn {
+  background: var(--red);
+  color: #fff !important;
+  padding: 10px 24px;
+  border-radius: 50px;
+  font-size: 14px;
+  transition: all 0.3s;
+  white-space: nowrap;
+  animation: pulse 2s ease-in-out infinite;
+}
+.nav-links .btn:hover { transform: scale(1.05); box-shadow: 0 8px 24px rgba(233,78,78,0.35); animation: none; }
+.mobile-toggle { display: none; background: none; border: none; font-size: 28px; cursor: pointer; color: var(--text); }
+.nav-instagram { display: inline-flex; align-items: center; }
+.nav-instagram svg { display: block; transition: transform 0.25s; }
+.nav-instagram:hover svg { transform: scale(1.12) rotate(-6deg); }
+
+@media (max-width: 768px) {
+  .nav-links { display: none; position: absolute; top: 72px; left: 0; right: 0; background: var(--cream); flex-direction: column; padding: 20px; gap: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); align-items: center; }
+  .nav-links.active { display: flex; }
+  .mobile-toggle { display: block; }
+  .lang-switch { margin-right: 0; }
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  padding-top: 100px;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  padding: 40px 0 80px;
+  position: relative;
+  z-index: 2;
+}
+@media (max-width: 768px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero { padding-top: 90px; min-height: auto; }
+}
+
+.hero-eyebrow {
+  font-family: 'Fredoka', sans-serif;
+  color: var(--teal);
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+.hero h1 {
+  font-size: clamp(48px, 6vw, 72px);
+  color: var(--red);
+  line-height: 1.1;
+  margin-bottom: 16px;
+}
+.hero-subtitle {
+  font-size: 22px;
+  color: var(--text-light);
+  margin-bottom: 16px;
+}
+.hero-desc {
+  font-size: 17px;
+  color: var(--text);
+  max-width: 520px;
+  margin-bottom: 32px;
+}
+.hero-buttons {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  font-family: 'Fredoka', sans-serif;
+  background: var(--red);
+  color: #fff;
+  padding: 16px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 17px;
+  display: inline-block;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-primary:hover { transform: scale(1.05); box-shadow: 0 8px 24px rgba(233,78,78,0.35); }
+.btn-secondary {
+  font-family: 'Fredoka', sans-serif;
+  background: var(--teal);
+  color: #fff;
+  padding: 16px 40px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-size: 17px;
+  display: inline-block;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-secondary:hover { transform: scale(1.05); box-shadow: 0 8px 24px rgba(77,184,200,0.35); }
+
+.hero-image {
+  position: relative;
+}
+.hero-image img {
+  width: 100%;
+  border-radius: 32px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+}
+/* decorative circles around hero image */
+.hero-image::before {
+  content: '';
+  position: absolute;
+  top: -12px; right: -12px;
+  width: 48px; height: 48px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0.5;
+  animation: float 5s ease-in-out infinite;
+  z-index: -1;
+}
+.hero-image::after {
+  content: '';
+  position: absolute;
+  bottom: -16px; left: -16px;
+  width: 64px; height: 64px;
+  background: var(--teal);
+  border-radius: 50%;
+  opacity: 0.2;
+  animation: floatSlow 6s ease-in-out infinite;
+  z-index: -1;
+}
+
+.wave { position: relative; margin-top: -1px; }
+.wave svg { display: block; width: 100%; }
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInLeft {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(233,78,78,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(233,78,78,0); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Hero entrance animations */
+.hero-animate-1 { opacity: 0; animation: fadeInUp 0.7s 0.1s forwards ease-out; }
+.hero-animate-2 { opacity: 0; animation: fadeInUp 0.7s 0.25s forwards ease-out; }
+.hero-animate-3 { opacity: 0; animation: fadeInUp 0.7s 0.4s forwards ease-out; }
+.hero-animate-4 { opacity: 0; animation: fadeInUp 0.7s 0.55s forwards ease-out; }
+.hero-animate-5 { opacity: 0; animation: fadeInUp 0.7s 0.7s forwards ease-out; }
+.hero-animate-img { opacity: 0; animation: fadeInScale 0.9s 0.3s forwards ease-out; }
+
+/* ===== SECTIONS ===== */
+.section { padding: 100px 0; position: relative; overflow: hidden; }
+@media (max-width: 768px) { .section { padding: 60px 0; } }
+
+.section-title {
+  font-size: clamp(32px, 4vw, 48px);
+  color: var(--text);
+  text-align: center;
+  margin-bottom: 12px;
+}
+.section-subtitle {
+  text-align: center;
+  color: var(--text-light);
+  font-size: 18px;
+  margin-bottom: 48px;
+}
+.bg-peach { background: var(--peach); }
+
+/* ===== CARDS ===== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+.card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 40px 32px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+.card-icon {
+  width: 64px; height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  font-size: 28px;
+  transition: transform 0.3s;
+}
+.card:hover .card-icon { transform: scale(1.1) rotate(-5deg); }
+.card h3 { font-size: 20px; margin-bottom: 10px; color: var(--text); }
+.card p { color: var(--text-light); font-size: 15px; }
+
+/* ===== INFO CARDS ===== */
+.info-card {
+  display: flex; align-items: center; gap: 20px;
+  background: #fff; border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  margin-bottom: 16px;
+  transition: all 0.3s;
+}
+.info-card:hover { transform: translateX(6px); box-shadow: 0 8px 28px rgba(0,0,0,0.1); }
+.info-icon {
+  width: 56px; height: 56px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 24px; flex-shrink: 0;
+  transition: transform 0.3s;
+}
+.info-card:hover .info-icon { transform: scale(1.15); }
+.info-card h4 { font-size: 17px; color: var(--text); }
+.info-card p { font-size: 14px; color: var(--text-light); }
+
+/* ===== SCHEDULE ===== */
+.schedule-card {
+  background: #fff; border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  position: relative;
+  overflow: hidden;
+}
+.schedule-card::before {
+  content: '';
+  position: absolute;
+  top: -50px; right: -50px;
+  width: 100px; height: 100px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0.1;
+}
+.schedule-row {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 12px;
+  opacity: 0;
+  transform: translateX(20px);
+}
+.schedule-row.visible {
+  animation: fadeInRight 0.5s forwards ease-out;
+}
+.schedule-day { font-family: 'Fredoka', sans-serif; font-weight: 600; width: 110px; flex-shrink: 0; font-size: 15px; }
+.schedule-bar {
+  flex: 1; height: 40px; border-radius: 20px;
+  background: linear-gradient(90deg, rgba(233,78,78,0.15), rgba(255,209,102,0.2), rgba(77,184,200,0.15));
+  display: flex; align-items: center; padding: 0 18px;
+  font-size: 13px; font-weight: 600; color: var(--text);
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+.schedule-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  animation: shimmer 3s infinite;
+}
+.schedule-row:hover .schedule-bar {
+  transform: scale(1.02);
+  box-shadow: 0 4px 16px rgba(77,184,200,0.2);
+}
+
+/* ===== CTA ===== */
+.cta-section {
+  background: var(--teal); padding: 100px 24px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.cta-section h2 { font-size: clamp(32px, 4vw, 48px); color: #fff; margin-bottom: 20px; }
+.cta-section p { color: rgba(255,255,255,0.9); font-size: 18px; max-width: 640px; margin: 0 auto 32px; line-height: 1.7; }
+.btn-cta {
+  background: #fff; color: var(--teal); font-family: 'Fredoka', sans-serif;
+  padding: 18px 48px; border-radius: 50px; text-decoration: none;
+  font-size: 18px; display: inline-block;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-weight: 600;
+  white-space: nowrap;
+  animation: pulse-white 2.5s ease-in-out infinite;
+}
+.btn-cta:hover { transform: scale(1.05); box-shadow: 0 12px 32px rgba(0,0,0,0.15); animation: none; }
+@keyframes pulse-white {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(255,255,255,0); }
+}
+.cta-quote { color: rgba(255,255,255,0.75); font-style: italic; margin-top: 24px; font-size: 17px; }
+
+/* ===== CONTACT ===== */
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+@media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
+.bus-lines { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.bus-line { background: rgba(77,184,200,0.12); color: var(--teal); padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; transition: all 0.2s; }
+.bus-line:hover { background: var(--teal); color: #fff; transform: scale(1.1); }
+
+/* ===== FORM ===== */
+.form-card { background: #fff; border-radius: 24px; padding: 40px; box-shadow: 0 4px 24px rgba(0,0,0,0.06); position: relative; overflow: hidden; }
+.form-card::before {
+  content: '\2605';
+  position: absolute;
+  top: -6px; right: 24px;
+  width: 32px; height: 32px;
+  background: var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: #fff;
+  box-shadow: 0 4px 12px rgba(255,209,102,0.4);
+  animation: spinSlow 8s linear infinite;
+}
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-family: 'Fredoka', sans-serif; font-size: 14px; color: var(--text); margin-bottom: 6px; }
+.form-group input, .form-group textarea {
+  width: 100%; padding: 14px 18px; border-radius: 14px;
+  border: 1.5px solid var(--border); background: rgba(255,251,245,0.5);
+  font-family: 'Nunito', sans-serif; font-size: 15px; color: var(--text);
+  transition: all 0.3s;
+}
+.form-group input:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(77,184,200,0.15), 0 4px 12px rgba(77,184,200,0.1);
+  transform: translateY(-2px);
+}
+.form-status { margin-top: 14px; text-align: center; font-weight: 600; }
+.form-status:empty { display: none; }
+.form-status.ok { color: #2E7D32; }
+.form-status.fehler { color: #C62828; }
+.form-hint { margin: 14px 0 0; font-size: 13px; color: var(--text-light); text-align: center; }
+.form-hint a { color: inherit; }
+
+/* ===== FOOTER ===== */
+footer { background: var(--text); padding: 60px 24px 40px; text-align: center; position: relative; overflow: hidden; }
+footer::before {
+  content: '';
+  position: absolute;
+  top: -60px; left: 50%;
+  transform: translateX(-50%);
+  width: 120px; height: 120px;
+  background: var(--gold);
+  border-radius: 50%;
+  opacity: 0.08;
+}
+footer img { height: 56px; margin-bottom: 20px; filter: brightness(0) invert(1); opacity: 0.85; transition: opacity 0.3s; }
+footer img:hover { opacity: 1; }
+footer h3 { color: rgba(255,255,255,0.9); font-size: 18px; margin-bottom: 4px; }
+footer p { color: rgba(255,255,255,0.45); font-size: 13px; }
+.footer-links { display: flex; justify-content: center; gap: 24px; margin: 24px 0; flex-wrap: wrap; }
+.footer-links a, .footer-links span { color: rgba(255,255,255,0.45); text-decoration: none; font-size: 14px; transition: all 0.2s; }
+.footer-links a:hover { color: #fff; transform: translateY(-2px); }
+.footer-divider { width: 80px; height: 1px; background: rgba(255,255,255,0.15); margin: 20px auto; }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-50px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(50px);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.85);
+  transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-scale.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Stagger delays for cards */
+.cards-grid .card:nth-child(1) { transition-delay: 0s; }
+.cards-grid .card:nth-child(2) { transition-delay: 0.1s; }
+.cards-grid .card:nth-child(3) { transition-delay: 0.2s; }
+.cards-grid .card:nth-child(4) { transition-delay: 0.3s; }
+.cards-grid .card:nth-child(5) { transition-delay: 0.4s; }
+.cards-grid .card:nth-child(6) { transition-delay: 0.5s; }
+
+.two-col > div:first-child .info-card:nth-child(1) { transition-delay: 0s; }
+.two-col > div:first-child .info-card:nth-child(2) { transition-delay: 0.1s; }
+.two-col > div:first-child .info-card:nth-child(3) { transition-delay: 0.2s; }
+.two-col > div:first-child .info-card:nth-child(4) { transition-delay: 0.3s; }
+.two-col > div:first-child .info-card:nth-child(5) { transition-delay: 0.4s; }
+
+.schedule-row:nth-child(1) { transition-delay: 0s; }
+.schedule-row:nth-child(2) { transition-delay: 0.08s; }
+.schedule-row:nth-child(3) { transition-delay: 0.16s; }
+.schedule-row:nth-child(4) { transition-delay: 0.24s; }
+.schedule-row:nth-child(5) { transition-delay: 0.32s; }
+
+.two-col > div:first-child .info-card {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.two-col > div:first-child .info-card.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.two-col > div:last-child.reveal {
+  transition-delay: 0.2s;
+}
+
+.contact-grid > div:first-child .info-card {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.contact-grid > div:first-child .info-card.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.contact-grid > div:first-child .info-card:nth-child(1) { transition-delay: 0s; }
+.contact-grid > div:first-child .info-card:nth-child(2) { transition-delay: 0.1s; }
+.contact-grid > div:first-child .info-card:nth-child(3) { transition-delay: 0.2s; }
+
+.contact-grid > div:last-child.reveal {
+  transition-delay: 0.2s;
+}
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+@media (max-width: 768px) { .two-col { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVIGATION ===== -->
+<nav>
+  <a href="#home"><img src="logo.png" alt="Herzi Welt" class="logo"></a>
+  <div class="nav-right">
+    <div class="lang-switch">
+      <button class="active" onclick="setLang('de')" id="btn-de">DE</button>
+      <button onclick="setLang('ru')" id="btn-ru">RU</button>
+    </div>
+    <button class="mobile-toggle" onclick="document.querySelector('.nav-links').classList.toggle('active')">&#9776;</button>
+    <div class="nav-links">
+      <a href="#home"><span class="de-inline">Home</span><span class="ru-inline">Главная</span></a>
+      <a href="#angebot"><span class="de-inline">Angebot</span><span class="ru-inline">Услуги</span></a>
+      <a href="#kontakt"><span class="de-inline">Kontakt</span><span class="ru-inline">Контакты</span></a>
+      <a href="https://www.instagram.com/herziwelt/" target="_blank" rel="noopener" class="nav-instagram" aria-label="Instagram">
+        <svg width="24" height="24" viewBox="0 0 24 24">
+          <defs>
+            <linearGradient id="igGradientNav" x1="0%" y1="100%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#FED576"/>
+              <stop offset="26%" stop-color="#F47133"/>
+              <stop offset="61%" stop-color="#BC3081"/>
+              <stop offset="100%" stop-color="#4C63D2"/>
+            </linearGradient>
+          </defs>
+          <rect x="1.5" y="1.5" width="21" height="21" rx="6" fill="url(#igGradientNav)"/>
+          <rect x="6.2" y="6.2" width="11.6" height="11.6" rx="3.6" fill="none" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.6"/>
+          <circle cx="16.6" cy="7.4" r="1.1" fill="#fff"/>
+        </svg>
+      </a>
+      <a href="#kontakt" class="btn" id="nav-cta">Kennenlernen</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="home">
+  <!-- Floating stars -->
+  <svg class="star star-1" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+  <svg class="star star-2" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+  <svg class="star star-3" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+  <svg class="star star-4" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+  <svg class="star star-5" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+  <svg class="star star-6" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+  <svg class="star star-7" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+
+  <!-- Decorative circles -->
+  <div class="deco-circle deco-teal" style="top:10%;right:25%;width:120px;height:120px;animation:floatSlow 8s ease-in-out infinite"></div>
+  <div class="deco-circle deco-red" style="bottom:15%;left:8%;width:80px;height:80px;animation:float 6s ease-in-out infinite 1s"></div>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <p class="hero-eyebrow hero-animate-1"><span class="de-inline">Tagesmutter in Bergheim</span><span class="ru-inline">Няня в Бергхайме</span></p>
+        <h1 class="hero-animate-2">Herzi Welt</h1>
+        <p class="hero-subtitle hero-animate-3"><span class="de-inline">Liebevolle Kinderbetreuung von Oxana Nagel</span><span class="ru-inline">Забота и любовь для ваших детей от Оксаны Нагель</span></p>
+        <p class="hero-desc hero-animate-4">
+          <span class="de-inline">Ich spreche Deutsch und Russisch. Bei mir herrscht eine familiäre, herzliche Atmosphäre. Für Kinder von 1 bis 3 Jahren.</span>
+          <span class="ru-inline">Говорю на немецком и русском. У меня домашняя, тёплая обстановка. Принимаю детей от 1 до 3 лет.</span>
+        </p>
+        <div class="hero-buttons hero-animate-5">
+          <a href="#kontakt" class="btn-primary"><span class="de-inline">Jetzt anfragen</span><span class="ru-inline">Написать</span></a>
+          <a href="#angebot" class="btn-secondary"><span class="de-inline">Mehr erfahren</span><span class="ru-inline">Подробнее</span></a>
+        </div>
+      </div>
+      <div class="hero-image hero-animate-img">
+        <img src="hero.jpg" alt="Oxana Nagel mit Kindern">
+      </div>
+    </div>
+  </div>
+  <div class="wave">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0 80V40C240 80 480 0 720 0C960 0 1200 80 1440 40V80H0Z" fill="#FFF5EB"/></svg>
+  </div>
+</section>
+
+<!-- ===== WAS ICH BIETE ===== -->
+<section class="section bg-peach" id="angebot">
+  <!-- Decorative circles -->
+  <div class="deco-circle deco-gold" style="top:8%;left:-40px;width:100px;height:100px;animation:floatSlow 7s ease-in-out infinite"></div>
+  <div class="deco-circle deco-red" style="bottom:10%;right:-30px;width:70px;height:70px;animation:float 5s ease-in-out infinite 2s"></div>
+
+  <div class="container">
+    <h2 class="section-title reveal"><span class="de-inline">Was ich biete</span><span class="ru-inline">Мои услуги</span></h2>
+    <p class="section-subtitle reveal"><span class="de-inline">Alles, was Ihr Kind für einen glücklichen Tag braucht</span><span class="ru-inline">Всё, что нужно вашему ребёнку для счастливого дня</span></p>
+    <div class="cards-grid">
+      <div class="card reveal-scale">
+        <div class="card-icon" style="background:#FEE2E2">&#128101;</div>
+        <h3><span class="de-inline">5 Plätze verfügbar</span><span class="ru-inline">5 мест</span></h3>
+        <p><span class="de-inline">Kleine Gruppe für intensive, individuelle Betreuung</span><span class="ru-inline">Небольшая группа — каждый ребёнок получает внимание</span></p>
+      </div>
+      <div class="card reveal-scale">
+        <div class="card-icon" style="background:#E0F2FE">&#127757;</div>
+        <h3><span class="de-inline">Bilingual</span><span class="ru-inline">Два языка</span></h3>
+        <p><span class="de-inline">Deutsch & Russisch — ich fördere die Sprachentwicklung Ihres Kindes</span><span class="ru-inline">Немецкий и русский — развиваю речь вашего ребёнка</span></p>
+      </div>
+      <div class="card reveal-scale">
+        <div class="card-icon" style="background:#FEF3C7">&#127822;</div>
+        <h3><span class="de-inline">Gesunde Verpflegung</span><span class="ru-inline">Здоровое питание</span></h3>
+        <p><span class="de-inline">Ausgewogene Mahlzeiten für Energie den ganzen Tag</span><span class="ru-inline">Сбалансированные приёмы пищи на весь день</span></p>
+      </div>
+      <div class="card reveal-scale">
+        <div class="card-icon" style="background:#E0F2FE">&#127918;</div>
+        <h3><span class="de-inline">Spiel & Spaß</span><span class="ru-inline">Игры и развлечения</span></h3>
+        <p><span class="de-inline">Viele Spielplätze in der Nähe für Bewegung & Abwechslung</span><span class="ru-inline">Рядом много детских площадок — активный отдых каждый день</span></p>
+      </div>
+      <div class="card reveal-scale">
+        <div class="card-icon" style="background:#FEE2E2">&#10084;&#65039;</div>
+        <h3><span class="de-inline">Familiäre Atmosphäre</span><span class="ru-inline">Как дома</span></h3>
+        <p><span class="de-inline">Liebevolle Umgebung wie zu Hause</span><span class="ru-inline">Тёплая, уютная атмосфера заботы</span></p>
+      </div>
+      <div class="card reveal-scale">
+        <div class="card-icon" style="background:#FEF3C7">&#127891;</div>
+        <h3><span class="de-inline">Kontinuierliche Fortbildung</span><span class="ru-inline">Постоянное развитие</span></h3>
+        <p><span class="de-inline">Stetige Weiterbildung für beste Betreuung</span><span class="ru-inline">Регулярно повышаю квалификацию для лучшего ухода</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== BETREUUNGSDETAILS ===== -->
+<section class="section" style="background:var(--cream)">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="de-inline">Betreuungsdetails</span><span class="ru-inline">Подробности</span></h2>
+    <p class="section-subtitle reveal"><span class="de-inline">Alle wichtigen Informationen auf einen Blick</span><span class="ru-inline">Вся важная информация кратко</span></p>
+    <div class="two-col">
+      <div>
+        <div class="info-card">
+          <div class="info-icon" style="background:#FEE2E2">&#128118;</div>
+          <div>
+            <h4><span class="de-inline">5 Plätze</span><span class="ru-inline">5 мест</span></h4>
+            <p><span class="de-inline">verfügbar — Kleine Gruppe für individuelle Betreuung</span><span class="ru-inline">доступно — небольшая группа, индивидуальный подход</span></p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" style="background:#E0F2FE">&#128118;</div>
+          <div>
+            <h4><span class="de-inline">1 – 3 Jahre</span><span class="ru-inline">1 – 3 года</span></h4>
+            <p><span class="de-inline">Kinder ab 1 bis 3 Jahren — Ideal für den Einstieg</span><span class="ru-inline">Дети от 1 до 3 лет — идеальный возраст для начала</span></p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" style="background:#FEF3C7">&#9200;</div>
+          <div>
+            <h4><span class="de-inline">35/40 Stunden</span><span class="ru-inline">35/40 часов</span></h4>
+            <p><span class="de-inline">Wochenstunden — Flexible Betreuungszeiten</span><span class="ru-inline">в неделю — гибкий график</span></p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" style="background:#E0F2FE">&#128197;</div>
+          <div>
+            <h4><span class="de-inline">Mo – Fr</span><span class="ru-inline">Пн – Пт</span></h4>
+            <p><span class="de-inline">Montag bis Freitag — Regelmäßige Betreuungstage</span><span class="ru-inline">Понедельник по пятницу — постоянные дни ухода</span></p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" style="background:#FEE2E2">&#9200;</div>
+          <div>
+            <h4><span class="de-inline">8:00 – 15:00 Uhr</span><span class="ru-inline">8:00 – 15:00</span></h4>
+            <p><span class="de-inline">Betreuungszeiten — Weitere Zeiten nach Absprache möglich</span><span class="ru-inline">часы работы — другое время по договорённости</span></p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="schedule-card">
+          <h3 style="font-family:Fredoka,sans-serif;font-size:22px;text-align:center;margin-bottom:24px;color:var(--text)"><span class="de-inline">Meine Woche</span><span class="ru-inline">Моя неделя</span></h3>
+          <div class="schedule-row"><span class="schedule-day"><span class="de-inline">Montag</span><span class="ru-inline">Понедельник</span></span><div class="schedule-bar">8:00 – 15:00</div></div>
+          <div class="schedule-row"><span class="schedule-day"><span class="de-inline">Dienstag</span><span class="ru-inline">Вторник</span></span><div class="schedule-bar">8:00 – 15:00</div></div>
+          <div class="schedule-row"><span class="schedule-day"><span class="de-inline">Mittwoch</span><span class="ru-inline">Среда</span></span><div class="schedule-bar">8:00 – 15:00</div></div>
+          <div class="schedule-row"><span class="schedule-day"><span class="de-inline">Donnerstag</span><span class="ru-inline">Четверг</span></span><div class="schedule-bar">8:00 – 15:00</div></div>
+          <div class="schedule-row"><span class="schedule-day"><span class="de-inline">Freitag</span><span class="ru-inline">Пятница</span></span><div class="schedule-bar">8:00 – 15:00</div></div>
+          <p style="text-align:center;color:var(--text-light);font-size:14px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)"><span class="de-inline">Tägliches Programm: Frühstück · Spielen · Mittagessen · Kreativzeit · Abholung</span><span class="ru-inline">Программа дня: завтрак · игры · обед · творчество · родители забирают детей</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta-section">
+  <!-- Floating stars in CTA -->
+  <svg class="star star-2" style="top:15%;left:8%;animation:floatSlow 6s ease-in-out infinite" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+  <svg class="star star-4" style="bottom:20%;right:10%;animation:float 5s ease-in-out infinite 1s" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+  <svg class="star star-6" style="top:40%;right:5%;width:14px;animation:floatSlow 7s ease-in-out infinite 2s" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+
+  <!-- Decorative circles -->
+  <div class="deco-circle" style="top:10%;left:10%;width:100px;height:100px;background:rgba(255,255,255,0.08);animation:floatSlow 8s ease-in-out infinite"></div>
+  <div class="deco-circle" style="bottom:15%;right:15%;width:60px;height:60px;background:rgba(255,255,255,0.06);animation:float 6s ease-in-out infinite 1s"></div>
+
+  <div style="position:relative;z-index:2;max-width:700px;margin:0 auto">
+    <h2 class="reveal"><span class="de-inline">Lernen Sie mich kennen!</span><span class="ru-inline">Давайте познакомимся!</span></h2>
+    <p class="reveal"><span class="de-inline">Ich bilde mich ständig weiter, um stets die beste Betreuung für Ihr Kind zu gewährleisten. Vereinbaren Sie gerne ein unverbindliches Kennenlerngespräch.</span><span class="ru-inline">Я регулярно прохожу обучение, чтобы всегда обеспечивать лучший уход за вашим ребёнком. Договоримся о бесплатной встрече-знакомстве.</span></p>
+    <div class="reveal-scale">
+      <a href="#kontakt" class="btn-cta"><span class="de-inline">Kennenlern-Termin vereinbaren</span><span class="ru-inline">Договориться о встрече</span></a>
+    </div>
+    <p class="cta-quote reveal"><span class="de-inline">Ich freue mich darauf, Sie und Ihr Kind kennenzulernen!</span><span class="ru-inline">С нетерпением жду встречи с вами и вашим ребёнком!</span></p>
+  </div>
+</section>
+
+<!-- ===== KONTAKT ===== -->
+<section class="section" id="kontakt" style="background:var(--cream)">
+  <div class="container">
+    <h2 class="section-title reveal"><span class="de-inline">Kontakt</span><span class="ru-inline">Контакты</span></h2>
+    <p class="section-subtitle reveal"><span class="de-inline">Ich freue mich auf Ihre Nachricht</span><span class="ru-inline">С нетерпением жду вашего сообщения</span></p>
+    <div class="contact-grid">
+      <div>
+        <div class="info-card">
+          <div class="info-icon" style="background:#FEE2E2">&#128222;</div>
+          <div>
+            <h4><span class="de-inline">Telefon</span><span class="ru-inline">Телефон</span></h4>
+            <p><a href="tel:01781404634" style="color:var(--text-light);text-decoration:none">0178 14 04 634</a></p>
+            <p><a href="tel:022716011837" style="color:var(--text-light);text-decoration:none">02271 / 60 11 837</a></p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" style="background:#E0F2FE">&#9993;</div>
+          <div>
+            <h4>E-Mail</h4>
+            <p><button onclick="mail()" style="background:none;border:none;padding:0;font-family:inherit;font-size:inherit;color:var(--text-light);cursor:pointer;text-decoration:underline">oxananagel [at] gmail.com</button></p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" style="background:#FEE2E2">&#127968;</div>
+          <div>
+            <h4><span class="de-inline">Adresse</span><span class="ru-inline">Адрес</span></h4>
+            <p>Birkenweg 4, 50126 Bergheim</p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" style="background:#FEF3C7">&#128205;</div>
+          <div>
+            <h4><span class="de-inline">Anfahrt</span><span class="ru-inline">Как добраться</span></h4>
+            <p><span class="de-inline">RB 38 Haltestelle Bergheim oder Bushaltestelle am Knüchelsdamm</span><span class="ru-inline">Остановка RB 38 Bergheim или автобусная остановка Knüchelsdamm</span></p>
+            <div class="bus-lines">
+              <span class="bus-line">922</span><span class="bus-line">923</span><span class="bus-line">937</span><span class="bus-line">945</span><span class="bus-line">950</span><span class="bus-line">960</span><span class="bus-line">970</span><span class="bus-line">971</span><span class="bus-line">972</span><span class="bus-line">975</span><span class="bus-line">SB92</span>
+            </div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" style="background:#FCE7F3"><i class="bi bi-instagram"></i></div>
+          <div>
+            <h4>Instagram</h4>
+            <p><a href="https://www.instagram.com/herziwelt/" target="_blank" rel="noopener" style="color:var(--text-light);text-decoration:none">@herziwelt</a></p>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-icon" style="background:#E0F2FE"><i class="bi bi-globe2"></i></div>
+          <div>
+            <h4><span class="de-inline">Stadt Bergheim</span><span class="ru-inline">Город Бергхайм</span></h4>
+            <p><a href="https://www.bergheim.de/familie-soziales/kinder-und-jugend/kindertagespflege/index.php" target="_blank" rel="noopener" style="color:var(--text-light);text-decoration:none"><span class="de-inline">Kindertagespflege-Infoseite</span><span class="ru-inline">Информация о дневном уходе за детьми</span></a></p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-right">
+        <div class="form-card">
+          <form id="kontakt-form" action="senden.php" method="post">
+            <div class="form-group">
+              <label for="f-name"><span class="de-inline">Ihr Name</span><span class="ru-inline">Ваше имя</span></label>
+              <input type="text" id="f-name" name="name" required maxlength="100" autocomplete="name" placeholder="Max Mustermann" data-de="Max Mustermann" data-ru="Иван Иванов">
+            </div>
+            <div class="form-group">
+              <label for="f-email">E-Mail</label>
+              <input type="email" id="f-email" name="email" required maxlength="200" autocomplete="email" placeholder="max@beispiel.de" data-de="max@beispiel.de" data-ru="ivan@primer.ru">
+            </div>
+            <div class="form-group">
+              <label for="f-nachricht"><span class="de-inline">Nachricht</span><span class="ru-inline">Сообщение</span></label>
+              <textarea rows="5" id="f-nachricht" name="nachricht" required maxlength="5000" placeholder="Ihre Nachricht..." data-de="Ihre Nachricht..." data-ru="Ваше сообщение..."></textarea>
+            </div>
+            <!-- Spamschutz: für Besucher unsichtbar -->
+            <div style="display:none" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+            <button type="submit" class="btn-primary" style="width:100%"><span class="de-inline">Nachricht senden</span><span class="ru-inline">Отправить сообщение</span></button>
+            <p class="form-status" id="form-status" role="status"></p>
+            <p class="form-hint"><span class="de-inline">Ihre Angaben nutze ich nur zur Beantwortung Ihrer Anfrage. Mehr in der <a href="datenschutz.html">Datenschutzerklärung</a>.</span><span class="ru-inline">Ваши данные я использую только для ответа на запрос. Подробнее: <a href="datenschutz.html">Datenschutzerklärung</a> (на немецком).</span></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <img src="logo.png" alt="Herzi Welt">
+    <h3>Herzi Welt — <span class="de-inline">Liebevolle Kinderbetreuung</span><span class="ru-inline">Забота и любовь для детей</span></h3>
+    <p>Oxana Nagel · <span class="de-inline">Tagesmutter in Bergheim</span><span class="ru-inline">Няня в Бергхайме</span></p>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#angebot"><span class="de-inline">Angebot</span><span class="ru-inline">Услуги</span></a>
+      <a href="#kontakt"><span class="de-inline">Kontakt</span><span class="ru-inline">Контакты</span></a>
+      <a href="https://www.instagram.com/herziwelt/" target="_blank" rel="noopener"><i class="bi bi-instagram"></i> Instagram</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </div>
+    <div class="footer-divider"></div>
+    <p>&copy; 2026 Herzi Welt · Oxana Nagel</p>
+  </div>
+</footer>
+
+<script>
+var formTexte = {
+  de: {
+    ok: 'Vielen Dank! Ihre Nachricht wurde gesendet.',
+    fehler: 'Die Nachricht konnte leider nicht gesendet werden. Bitte rufen Sie mich an oder schreiben Sie an oxananagel@gmail.com.'
+  },
+  ru: {
+    ok: 'Спасибо! Ваше сообщение отправлено.',
+    fehler: 'К сожалению, сообщение не отправлено. Позвоните мне или напишите на oxananagel@gmail.com.'
+  }
+};
+
+function setLang(lang) {
+  document.body.className = lang === 'ru' ? 'lang-ru' : '';
+  document.getElementById('btn-de').classList.toggle('active', lang === 'de');
+  document.getElementById('btn-ru').classList.toggle('active', lang === 'ru');
+  document.getElementById('nav-cta').textContent = lang === 'ru' ? 'Знакомство' : 'Kennenlernen';
+  document.querySelectorAll('[data-' + lang + ']').forEach(function(el) { el.placeholder = el.getAttribute('data-' + lang); });
+  document.getElementById('form-status').textContent = '';
+  localStorage.setItem('lang', lang);
+}
+
+var savedLang = localStorage.getItem('lang');
+if (savedLang === 'ru') setLang('ru');
+
+// Scroll reveal observer
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(entry) {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animate schedule rows when parent becomes visible
+      entry.target.querySelectorAll('.schedule-row').forEach(function(row) {
+        row.classList.add('visible');
+      });
+    }
+  });
+}, { threshold: 0.1, rootMargin: '-60px' });
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .reveal-scale').forEach(function(el) {
+  observer.observe(el);
+});
+
+// Also observe info cards individually for stagger effect
+document.querySelectorAll('.info-card').forEach(function(el) {
+  var parent = el.closest('.two-col, .contact-grid');
+  if (parent) {
+    var cardObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1, rootMargin: '-40px' });
+    cardObserver.observe(el);
+  }
+});
+
+// Kontaktformular: Erfolg nur melden, wenn der Server den Versand bestätigt
+document.getElementById('kontakt-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var form = this;
+  var status = document.getElementById('form-status');
+  var button = form.querySelector('button[type=submit]');
+  var texte = formTexte[document.body.classList.contains('lang-ru') ? 'ru' : 'de'];
+  status.textContent = '';
+  button.disabled = true;
+  fetch(form.action, { method: 'POST', body: new FormData(form) })
+    .then(function(res) { return res.json(); })
+    .then(function(data) {
+      if (!data.ok) throw new Error('nicht gesendet');
+      form.reset();
+      status.className = 'form-status ok';
+      status.textContent = texte.ok;
+    })
+    .catch(function() {
+      status.className = 'form-status fehler';
+      status.textContent = texte.fehler;
+    })
+    .then(function() { button.disabled = false; });
+});
+
+function mail() {
+  window.location.href = 'mailto:oxananagel@gmail.com';
+}
+
+document.querySelectorAll('.nav-links a').forEach(function(link) {
+  link.addEventListener('click', function() {
+    document.querySelector('.nav-links').classList.remove('active');
+  });
+});
+</script>
+
+</body>
+</html>

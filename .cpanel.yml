@@ -1,0 +1,11 @@
+---
+deployment:
+  tasks:
+    # Zielordner der Website (Document Root von tagesmutter-bergheim.eu)
+    - export DEPLOYPATH=/home/usimmone/tagesmutter-bergheim.eu/
+    - /bin/mkdir -p ${DEPLOYPATH}fonts
+    - /bin/cp -f fonts/fonts.css fonts/*.woff2 ${DEPLOYPATH}fonts/
+    - /bin/cp -f senden.php rechtliches.css impressum.html datenschutz.html $DEPLOYPATH
+    - /bin/cp -f favicon.svg hero.jpg logo.png $DEPLOYPATH
+    # Startseite zuletzt, damit alle benoetigten Dateien schon da sind
+    - /bin/cp -f index.html $DEPLOYPATH

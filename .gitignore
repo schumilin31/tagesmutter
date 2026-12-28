@@ -1,0 +1,11 @@
+# Nicht Teil der Website
+/app/
+/src/
+/index old.html
+/tagesmutter_animated.html
+desktop.ini
+# Geheimnisse und Protokolle
+config.php
+config-db.php
+*.sql
+*.log
