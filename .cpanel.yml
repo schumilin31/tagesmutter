@@ -7,5 +7,7 @@ deployment:
     - /bin/cp -f fonts/fonts.css fonts/*.woff2 ${DEPLOYPATH}fonts/
     - /bin/cp -f senden.php rechtliches.css impressum.html datenschutz.html $DEPLOYPATH
     - /bin/cp -f favicon.svg hero.jpg logo.png $DEPLOYPATH
+    # Weiterleitung von http auf https
+    - /bin/cp -f .htaccess $DEPLOYPATH
     # Startseite zuletzt, damit alle benoetigten Dateien schon da sind
     - /bin/cp -f index.html $DEPLOYPATH

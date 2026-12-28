@@ -1,0 +1,6 @@
+# Immer https verwenden (nur auf der echten Domain, nicht lokal in XAMPP)
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP_HOST} ^(www\.)?tagesmutter-bergheim\.eu$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
